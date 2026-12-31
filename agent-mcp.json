@@ -1,0 +1,7 @@
+{
+  "protocol": "licenselens-agent-mcp/v1",
+  "network": "licenselens_checker",
+  "front_man": "licenselens_assistant",
+  "available": false,
+  "reason": "Static bundle."
+}

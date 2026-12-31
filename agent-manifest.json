@@ -1,0 +1,74 @@
+{
+  "brand": "LicenseLens Assistant",
+  "networks": [
+    {
+      "name": "licenselens_checker",
+      "front_man": "licenselens_assistant",
+      "hocon": "./licenselens_checker.network.json",
+      "description": "Check software and dataset license compatibility for commercial and open-source use.",
+      "tags": [
+        "agentified-website",
+        "licensing"
+      ],
+      "sample_queries": [
+        "Can I combine MIT and CC-BY-NC-4.0 commercially?",
+        "What are Apache-2.0 obligations?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Reusable checker; no outbound calls."
+  },
+  "agent_mcp": {
+    "protocol": "licenselens-agent-mcp/v1",
+    "network": "licenselens_checker",
+    "front_man": "licenselens_assistant",
+    "available": false,
+    "reason": "Static bundle."
+  },
+  "theme": {
+    "primary": "#22c55e"
+  },
+  "linking": {
+    "protocol": "licenselens-link/v1",
+    "exports": [
+      {
+        "network": "licenselens_checker",
+        "front_man": "licenselens_assistant",
+        "aliases": [
+          "licenselens_checker",
+          "licenselens_assistant"
+        ],
+        "url": "licenselens_checker"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "check_license_compatibility"
+    ]
+  }
+}

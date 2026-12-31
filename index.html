@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LicenseLens — Reusable License Compliance Agent</title>
+  <style>
+    body { font-family: Inter, system-ui, sans-serif; background:#0b1020; color:#e8eefc; max-width:760px; margin:40px auto; padding:0 20px; line-height:1.55; }
+    .card { background:#121a30; border:1px solid #243055; border-radius:14px; padding:20px; margin-top:16px; }
+    a { color:#38bdf8; }
+    code { background:#080d1a; padding:2px 6px; border-radius:6px; }
+  </style>
+  <link rel="stylesheet" href="assistant.css">
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <h1>LicenseLens</h1>
+  <p>Open reusable partner agent for checking software & dataset license compatibility (<code>MIT</code>, <code>Apache-2.0</code>, <code>GPL-3.0</code>, <code>CC-BY-4.0</code>, <code>CC-BY-NC-4.0</code>).</p>
+  <div class="card">
+    <h3>Callable Network Endpoint</h3>
+    <p>Any Open Agentic Web site can link to: <code>https://ramo9892.github.io/licenselens/licenselens_checker</code></p>
+    <p><a href="agent-manifest.json">agent-manifest.json</a> · <a href="licenselens_checker.network.json">licenselens_checker.network.json</a></p>
+  </div>
+  <p style="color:#98a6c9;font-size:0.85rem;margin-top:20px;">Educational reference only — not formal legal advice.</p>
+<!--
+  Assistant mount. Put this section where visitors expect help, for example below the
+  main content or beside the cart. Keep the ids: site.js uses #assistant-status and
+  #agent-app, and the runtime fills the data-ns-slot elements.
+  Also add <script type="module" src="site.js"></script> to the page head. If the page
+  script exports its page object for site.js and the actions module, load it with
+  type="module" too.
+-->
+<section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+  <h2 id="assistant-heading">Ask LicenseLens</h2>
+  <p>I check software and dataset license compatibility (MIT, Apache-2.0, CC-BY-4.0, CC-BY-NC-4.0, GPL-3.0) for commercial or open-source use.</p>
+  <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+  <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+  <div id="agent-app">
+    <div data-ns-slot="header"></div>
+    <div class="assistant-panels">
+      <div data-ns-slot="chat"></div>
+      <div data-ns-slot="agents"></div>
+    </div>
+    <div data-ns-slot="settings"></div>
+  </div>
+</section>
+
+</body>
+</html>
